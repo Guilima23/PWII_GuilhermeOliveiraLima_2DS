@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Física, Código e Respeito — PW II</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Cabeçalho Semântico com Navegação -->
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div class="brand">
+        <span class="badge" aria-hidden="true">Φ / TI</span>
+        <h1>Física, Código &amp; Respeito</h1>
+      </div>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#conversor">01. Conversor</a></li>
+          <li><a href="#fisica-ti">02. Física na TI</a></li>
+          <li><a href="#fisicos">03. Físicos</a></li>
+          <li><a href="#respeito">04. Respeito</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Apresentação / Visão Geral -->
+    <section class="hero" aria-labelledby="titulo-hero">
+      <span class="hero-tag">Programação Web II • Ciência &amp; Humanidade</span>
+      <h2 id="titulo-hero">Onde as Leis da Natureza Encontram as Linhas de Código</h2>
+      <p>
+        Todo sistema computacional moderno — do silício dentro do processador até a luz que viaja
+        pelos cabos submarinos de fibra óptica — obedece às leis da Física. Explore a termodinâmica
+        aplicada, os pilares físicos da TI, três mentes brilhantes da ciência e nosso compromisso com
+        um ambiente digital ético e acolhedor.
+      </p>
+    </section>
+
+<!-- ITEM 01: CONVERSOR DE TEMPERATURA (°C ↔ °F ↔ K) -->
+<section id="conversor" class="section" aria-labelledby="titulo-conversor">
+  <h2 id="titulo-conversor">01. Conversor Térmico (°C ↔ °F ↔ K)</h2>
+
+  <div class="grid-2">
+    <form id="form-temp" class="card" novalidate>
+      <div class="form-group">
+        <label for="temp-escala">Sentido da Conversão</label>
+        <select id="temp-escala">
+          <option value="C_PARA_F">Celsius (°C) → Fahrenheit (°F)</option>
+          <option value="F_PARA_C">Fahrenheit (°F) → Celsius (°C)</option>
+          <option value="C_PARA_K">Celsius (°C) → Kelvin (K)</option>
+          <option value="K_PARA_C">Kelvin (K) → Celsius (°C)</option>
+          <option value="F_PARA_K">Fahrenheit (°F) → Kelvin (K)</option>
+          <option value="K_PARA_F">Kelvin (K) → Fahrenheit (°F)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="temp-valor" id="label-temp-valor">Temperatura em Celsius (°C)</label>
+        <input
+          type="text"
+          id="temp-valor"
+          placeholder="Ex: 25 ou -10.5"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Converter</button>
+        <button type="button" id="btn-inverter" class="btn btn-secondary">⇄ Inverter Escala</button>
+        <button type="button" id="btn-limpar" class="btn btn-ghost">Limpar</button>
+      </div>
+
+      <div id="temp-feedback" class="feedback oculto" role="alert"></div>
+    </form>
+
+    <aside class="card result-box" aria-live="polite">
+      <span class="label-muted">Resultado da Conversão</span>
+      <div id="temp-resultado" class="result-value">--</div>
+      <p id="temp-formula" class="formula-badge">Fórmula: °F = (°C × 1,8) + 32</p>
+      <p id="temp-contexto" class="result-detail">
+        Digite uma temperatura válida (suporta vírgula ou ponto) para calcular e ver referências térmicas.
+      </p>
+    </aside>
+  </div>
+</section>
+    <!-- ITEM 02: A IMPORTÂNCIA DA FÍSICA NO AMBIENTE DE TI -->
+    <section id="fisica-ti" class="section" aria-labelledby="titulo-fisica-ti">
+      <h2 id="titulo-fisica-ti">02. A Importância da Física no Ambiente de TI</h2>
+
+      <div class="grid-cards">
+        <article class="card info-card">
+          <span class="card-icon" aria-hidden="true">⚡</span>
+          <h3>Semicondutores, Transistores e Microprocessadores</h3>
+          <p>
+            A Física do Estado Sólido e a Mecânica Quântica explicam como dopar o silício para controlar
+            o fluxo de elétrons. Bilhões de transistores em escala nanométrica alternam estados lógicos
+            (<code>0</code> e <code>1</code>) graças ao controle preciso de barreiras de potencial elétrico.
+          </p>
+        </article>
+
+        <article class="card info-card">
+          <span class="card-icon" aria-hidden="true">🌡️</span>
+          <h3>Eletricidade, Dissipação de Calor e Refrigeração</h3>
+          <p>
+            Pelo <strong>Efeito Joule</strong>, a passagem de corrente elétrica gera calor nos circuitos.
+            A Termodinâmica orienta o design de dissipadores, pastas térmicas, coolers e sistemas de
+            refrigeração líquida em Data Centers para evitar o superaquecimento (<em>thermal throttling</em>).
+          </p>
+        </article>
+
+        <article class="card info-card">
+          <span class="card-icon" aria-hidden="true">📡</span>
+          <h3>Ondas Eletromagnéticas, Wi-Fi e Fibra Óptica</h3>
+          <p>
+            Redes sem fio (Wi-Fi, 5G, Bluetooth) transmitem dados modulando ondas eletromagnéticas no
+            espectro de radiofrequência. Já a fibra óptica utiliza o princípio óptico da
+            <strong>reflexão interna total</strong> para guiar pulsos de laser em velocidades próximas à da luz.
+          </p>
+        </article>
+
+        <article class="card info-card">
+          <span class="card-icon" aria-hidden="true">🧭</span>
+          <h3>Sensores e Sistemas Embarcados (IoT)</h3>
+          <p>
+            Dispositivos móveis e sistemas embarcados convertem grandezas físicas em sinais digitais:
+            acelerômetros medem inércia, termistores detectam variação térmica, sensores capacitivos
+            leem o toque na tela e o GPS aplica correções da Relatividade para precisão de localização.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ITEM 03: TRÊS FÍSICOS RELEVANTES E SUA TRAJETÓRIA -->
+    <section id="fisicos" class="section" aria-labelledby="titulo-fisicos">
+      <h2 id="titulo-fisicos">03. Três Físicos Relevantes e Sua Trajetória</h2>
+
+      <div class="grid-3">
+        <!-- Físico 1 -->
+        <article class="card physicist-card">
+          <div class="physicist-header">
+            <span class="era-badge">1867 – 1934</span>
+            <h3>Marie Curie</h3>
+            <p class="field-tag">Radioatividade &amp; Física Nuclear</p>
+          </div>
+          <div class="physicist-body">
+            <p>
+              <strong>Biografia e Época:</strong> Nascida em Varsóvia (Polônia) e radicada em Paris,
+              enfrentou barreiras de gênero e falta de recursos em laboratórios improvisados no final do século XIX.
+            </p>
+            <p>
+              <strong>Caminho na Física:</strong> Isolou dois novos elementos químicos (Polônio e Rádio)
+              e formulou a teoria da radioatividade, tornando-se a primeira pessoa a ganhar dois Prêmios Nobel
+              em áreas científicas distintas (Física e Química).
+            </p>
+            <p>
+              <strong>Impacto:</strong> Fundou as bases da física nuclear, da radioterapia contra o câncer
+              e das técnicas modernas de diagnóstico por imagem médica.
+            </p>
+          </div>
+        </article>
+
+        <!-- Físico 2 -->
+        <article class="card physicist-card">
+          <div class="physicist-header">
+            <span class="era-badge">1912 – 1997</span>
+            <h3>Chien-Shiung Wu</h3>
+            <p class="field-tag">Física Experimental &amp; Interação Fraca</p>
+          </div>
+          <div class="physicist-body">
+            <p>
+              <strong>Biografia e Época:</strong> Nascida na China, emigrou para os EUA durante a década de 1930,
+              destacando-se como uma das maiores físicas experimentais do século XX.
+            </p>
+            <p>
+              <strong>Caminho na Física:</strong> Conduziu o famoso <em>Experimento de Wu</em> (1956) com
+              átomos de Cobalto-60 resfriados próximos ao zero absoluto, comprovando que a lei da conservação
+              da paridade é violada nas interações nucleares fracas.
+            </p>
+            <p>
+              <strong>Impacto:</strong> Revolucionou o Modelo Padrão da Física de Partículas e consolidou
+              métodos de criogenia e instrumentação de alta precisão usados em laboratórios modernos.
+            </p>
+          </div>
+        </article>
+
+        <!-- Físico 3 -->
+        <article class="card physicist-card">
+          <div class="physicist-header">
+            <span class="era-badge">1918 – 1988</span>
+            <h3>Richard Feynman</h3>
+            <p class="field-tag">Eletrodinâmica Quântica &amp; Nanotecnologia</p>
+          </div>
+          <div class="physicist-body">
+            <p>
+              <strong>Biografia e Época:</strong> Físico teórico norte-americano, conhecido tanto por seu
+              rigor matemático quanto por sua didática acessível após a Segunda Guerra Mundial.
+            </p>
+            <p>
+              <strong>Caminho na Física:</strong> Reformulou a Eletrodinâmica Quântica (QED) com os
+              icônicos <em>Diagramas de Feynman</em> e ministrou a palestra visionária "Há Mais Espaço Lá Embaixo" (1959).
+            </p>
+            <p>
+              <strong>Impacto:</strong> Previu a miniaturização extrema de circuitos (nanotecnologia) e
+              propôs nos anos 1980 os fundamentos teóricos da <strong>Computação Quântica</strong>.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ITEM 04: SEJA FELIZ E RESPEITE O PRÓXIMO -->
+    <section id="respeito" class="section" aria-labelledby="titulo-respeito">
+      <h2 id="titulo-respeito">04. Seja Feliz e Respeite o Próximo</h2>
+
+      <div class="card respect-banner">
+        <div class="respect-content">
+          <h3>Ciência e Tecnologia Só Evoluem com Empatia</h3>
+          <p>
+            Na Física, sistemas em equilíbrio trocam energia de forma harmônica. Na escola e na área de TI,
+            nenhum código vale mais do que a dignidade das pessoas que o escrevem ou utilizam.
+            <strong>Seja feliz, celebre as conquistas dos colegas, pratique a escuta ativa e respeite
+            todas as diferenças</strong> — de origem, gênero, ritmo de aprendizado ou opinião.
+          </p>
+
+          <div class="pledge-box">
+            <p id="mensagem-inspiradora" class="quote-text">
+              "A tecnologia conecta máquinas, mas é o respeito mútuo que conecta seres humanos."
+            </p>
+
+            <form id="form-mensagem" class="pledge-form" novalidate>
+              <label for="input-mensagem" class="sr-only">Escreva sua mensagem positiva</label>
+              <input
+                type="text"
+                id="input-mensagem"
+                placeholder="Escreva sua própria mensagem positiva ou de respeito..."
+                maxlength="180"
+                autocomplete="off"
+              >
+              <button type="submit" class="btn btn-primary">➕ Publicar Mensagem</button>
+            </form>
+            <div id="mensagem-feedback" class="feedback oculto" role="alert"></div>
+
+            <div class="actions">
+              <button type="button" id="btn-nova-mensagem" class="btn btn-ghost">
+                ✨ Próxima Mensagem
+              </button>
+              <button type="button" id="btn-apoiar-respeito" class="btn btn-secondary">
+                🤝 Registrar Apoio ao Respeito (<span id="contador-apoios">1</span>)
+              </button>
+            </div>
+          </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Semântico -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>PW II — Física, Código e Respeito</strong> • Desenvolvido com HTML5 Semântico, CSS3 e JavaScript</p>
+      <p class="footer-sub">Seja feliz, colabore e faça da tecnologia um espaço seguro e inclusivo para todos.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
