@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChemLab PW II — Soluções e pH</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div class="brand">
+        <span class="badge" data-atomic="35">Br</span>
+        <span class="badge" data-atomic="56">Ba</span>
+        <h1>ChemLab: Soluções &amp; pH</h1>
+      </div>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#visao-geral">Visão Geral</a></li>
+          <li><a href="#calculadora">Calculadora</a></li>
+          <li><a href="#catalogo">CRUD &amp; Soluções</a></li>
+          <li><a href="#demo">Demonstração</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. VISÃO GERAL -->
+    <section id="visao-geral" class="hero" aria-labelledby="titulo-visao-geral">
+      <h2 id="titulo-visao-geral">Molaridade (M = n / V) e Escala de pH na prática</h2>
+      <p>
+        Aplicação didática desenvolvida para PW II com cálculo validado de concentração molar e pH
+        de ácidos e bases fortes, além de gerenciamento de soluções persistido no navegador via
+        <code>localStorage</code>.
+      </p>
+      <blockquote class="quote-bb">
+        "Tecnicamente, a química é o estudo da matéria, mas prefiro vê-la como o estudo da mudança."
+        <span>— Heisenberg</span>
+      </blockquote>
+    </section>
+
+    <!-- 2. MÓDULO INTERATIVO: CALCULADORA VALIDADA -->
+    <section id="calculadora" class="section" aria-labelledby="titulo-calculadora">
+      <h2 id="titulo-calculadora">Calculadora de Molaridade e pH</h2>
+
+      <div class="grid-2">
+        <form id="form-calc" class="card" novalidate>
+          <div class="form-group">
+            <label for="calc-modo">Tipo de cálculo</label>
+            <select id="calc-modo">
+              <option value="MOLARIDADE">Molaridade (M = n / V)</option>
+              <option value="PH_ACIDO">pH de Ácido Forte Monoprótico ([H⁺] = M)</option>
+              <option value="PH_BASE">pH de Base Forte Monohidroxilada ([OH⁻] = M)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="grupo-mols">
+            <label for="calc-mols">Quantidade de soluto (mol)</label>
+            <input type="text" id="calc-mols" placeholder="Ex: 0.01">
+          </div>
+
+          <div class="form-group" id="grupo-volume">
+            <label for="calc-volume">Volume da solução (L)</label>
+            <input type="text" id="calc-volume" placeholder="Ex: 1">
+          </div>
+
+          <div class="form-group oculto" id="grupo-concentracao">
+            <label for="calc-conc">Concentração molar (mol/L)</label>
+            <input type="text" id="calc-conc" placeholder="Ex: 0.001">
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Calcular</button>
+            <button type="button" id="btn-limpar-calc" class="btn btn-ghost">Limpar</button>
+          </div>
+
+          <div id="calc-feedback" class="feedback oculto" role="alert"></div>
+        </form>
+
+        <aside class="card result-box" aria-live="polite">
+          <span class="label-muted">Resultado da Análise</span>
+          <div id="calc-resultado" class="result-value">--</div>
+          <p id="calc-detalhe" class="result-detail">Informe os valores e clique em Calcular.</p>
+          <button type="button" id="btn-enviar-crud" class="btn btn-secondary oculto">
+            Enviar resultado para o cadastro
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. GESTÃO DE DADOS (CRUD COM LOCALSTORAGE) -->
+    <section id="catalogo" class="section" aria-labelledby="titulo-catalogo">
+      <div class="section-header">
+        <h2 id="titulo-catalogo">Catálogo de Soluções (CRUD)</h2>
+        <button type="button" id="btn-resetar-dados" class="btn btn-ghost">
+          Restaurar dados iniciais
+        </button>
+      </div>
+
+      <div class="grid-crud">
+        <!-- Formulário de Criar / Editar -->
+        <form id="form-solucao" class="card" novalidate>
+          <h3 id="titulo-form-crud" style="margin-bottom: 1rem; color: var(--bb-yellow);">Nova Solução</h3>
+          <input type="hidden" id="solucao-id">
+
+          <div class="form-group">
+            <label for="sol-nome">Nome / Fórmula da solução</label>
+            <input type="text" id="sol-nome" placeholder="Ex: Ácido Clorídrico (HCl)" required>
+          </div>
+
+          <div class="form-group">
+            <label for="sol-tipo">Classificação</label>
+            <select id="sol-tipo">
+              <option value="Ácido">Ácido</option>
+              <option value="Base">Base</option>
+              <option value="Neutra">Neutra / Salina</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sol-molaridade">Molaridade (mol/L)</label>
+              <input type="text" id="sol-molaridade" placeholder="Ex: 0.1" required>
+            </div>
+
+            <div class="form-group">
+              <label for="sol-ph">pH (0 a 14)</label>
+              <input type="text" id="sol-ph" placeholder="Ex: 1.0" required>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="btn-salvar-solucao" class="btn btn-primary">Salvar</button>
+            <button type="button" id="btn-cancelar-edicao" class="btn btn-ghost oculto">Cancelar</button>
+          </div>
+
+          <div id="crud-feedback" class="feedback oculto" role="alert"></div>
+        </form>
+
+        <!-- Consulta, Filtro e Tabela -->
+        <div class="card">
+          <div class="toolbar">
+            <input
+              type="search"
+              id="filtro-busca"
+              placeholder="Buscar por nome ou fórmula..."
+              aria-label="Buscar solução por nome"
+            >
+            <select id="filtro-tipo" aria-label="Filtrar por classificação">
+              <option value="TODAS">Todas</option>
+              <option value="Ácido">Ácido</option>
+              <option value="Base">Base</option>
+              <option value="Neutra">Neutra / Salina</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Solução</th>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">M (mol/L)</th>
+                  <th scope="col">pH</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-solucoes"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ROTEIRO DE DEMONSTRAÇÃO -->
+    <section id="demo" class="section" aria-labelledby="titulo-demo">
+      <h2 id="titulo-demo">Roteiro Rápido de Demonstração</h2>
+      <ol class="card demo-list">
+        <li><strong>Visão Geral:</strong> apresentar o recorte de Soluções e pH, a identidade visual temática e a navegação.</li>
+        <li><strong>Validação e Cálculo:</strong> testar campo vazio ou inválido (sem <code>NaN</code>), calcular molaridade ou pH e enviar o resultado direto para o formulário de cadastro.</li>
+        <li><strong>CRUD e Persistência:</strong> criar, filtrar, editar e excluir uma solução, depois recarregar a página (<code>F5</code>) para comprovar a persistência no <code>localStorage</code>.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>ChemLab PW II — MVP de Soluções e pH • Persistência local com <code>localStorage</code></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
